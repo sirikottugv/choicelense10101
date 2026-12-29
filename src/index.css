@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Earthy Sage Green Design Tokens */
+  --cl-ivory: #F4F3F1;
+  --cl-ivory-card: #FAF9F7;
+  --cl-white: #FFFFFF;
+  --cl-blush: #DECEBF;
+  --cl-blush-soft: #F4ECE4;
+  --cl-blush-border: #C7AE98;
+  --cl-sage: #A1A79E;
+  --cl-sage-soft: #E9ECE7;
+  --cl-sage-border: #D5DBD2;
+  --cl-terracotta: #B57B66;
+  --cl-terracotta-text: #8F5642;
+  --cl-terracotta-dark: #754433;
+  --cl-terracotta-soft: #F5EAE5;
+  --cl-evergreen: #68756D;
+  --cl-evergreen-dark: #505D55;
+  --cl-evergreen-hover: #434F48;
+  --cl-ink: #2F3A34;
+  --cl-ink-secondary: #505D55;
+  --cl-ink-muted: #5A665F;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--cl-ivory);
+    color: var(--cl-ink);
+  }
+
+  body {
+    background-color: var(--cl-ivory);
+    color: var(--cl-ink);
+  }
+
+  input,
+  select,
+  textarea {
+    @apply text-[#2F3A34] placeholder:text-[#66726B];
+  }
+
+  *:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cl-ivory), 0 0 0 4px var(--cl-terracotta-text);
+  }
+}
+
+@layer utilities {
+  .bg-subtle-grid {
+    background-image:
+      linear-gradient(to right, rgba(104, 117, 109, 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(104, 117, 109, 0.065) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .gradient-text-brand {
+    background-image: linear-gradient(120deg, #2F3A34 0%, #505D55 52%, #8F5642 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Primary Evergreen CTA (crisp ivory/white text, WCAG AA+ ~6.8:1) */
+  .btn-primary,
+  .btn-evergreen {
+    background-color: var(--cl-evergreen-dark);
+    color: #F4F3F1;
+    box-shadow: 0 6px 18px -6px rgba(47, 58, 52, 0.28);
+    transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .btn-primary:hover:not(:disabled),
+  .btn-evergreen:hover:not(:disabled) {
+    background-color: var(--cl-evergreen-hover);
+  }
+
+  .btn-primary:active:not(:disabled),
+  .btn-evergreen:active:not(:disabled) {
+    background-color: var(--cl-ink);
+  }
+
+  /* Accent Terracotta CTA (darkened #8F5642 for crisp WCAG AA ~5.6:1 white text) */
+  .btn-purple,
+  .btn-terracotta {
+    background-color: var(--cl-terracotta-text);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px -6px rgba(143, 86, 66, 0.32);
+    transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .btn-purple:hover:not(:disabled),
+  .btn-terracotta:hover:not(:disabled) {
+    background-color: var(--cl-terracotta-dark);
+  }
+
+  .btn-purple:active:not(:disabled),
+  .btn-terracotta:active:not(:disabled) {
+    background-color: #5C3426;
+  }
+
+  /* Option A (Sage) & Option B (Blush) consistent visual language */
+  .option-a-surface {
+    background-color: #E9ECE7;
+    border-color: #A1A79E;
+  }
+
+  .option-a-badge {
+    background-color: #505D55;
+    color: #F4F3F1;
+    border: 1px solid #3E4942;
+  }
+
+  .option-b-surface {
+    background-color: #F4ECE4;
+    border-color: #C7AE98;
+  }
+
+  .option-b-badge {
+    background-color: #8F5642;
+    color: #FFFFFF;
+    border: 1px solid #754433;
+  }
+
+  .callout-terracotta {
+    background-color: #F5EAE5;
+    border-color: #B57B66;
+    color: #4C2B20;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #EFECE7;
+    border-radius: 9999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #A1A79E;
+    border-radius: 9999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #68756D;
+  }
+}
